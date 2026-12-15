@@ -1,3 +1,8 @@
+const backendUrl = (process.env.BACKEND_URL || process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:4100").replace(
+  /\/$/,
+  ""
+);
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   async redirects() {
@@ -5,8 +10,8 @@ const nextConfig = {
   },
   async rewrites() {
     return [
-      { source: "/api/:path*", destination: "http://localhost:4100/api/:path*" },
-      { source: "/uploads/:path*", destination: "http://localhost:4100/uploads/:path*" },
+      { source: "/api/:path*", destination: `${backendUrl}/api/:path*` },
+      { source: "/uploads/:path*", destination: `${backendUrl}/uploads/:path*` },
     ];
   },
 };
