@@ -878,6 +878,7 @@ h1, h2, h3, .serif { font-family: "Fraunces", Georgia, serif; font-weight: 520; 
     padding: 12px 22px 18px;
     flex-direction: column;
     align-items: flex-start;
+    justify-content: flex-start;
     gap: 14px;
     max-height: calc(100dvh - 110px);
     overflow-y: auto;
