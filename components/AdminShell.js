@@ -42,7 +42,7 @@ export function AdminShell({ children }) {
     event.preventDefault();
     try {
       const data = await api("/api/auth/login", { method: "POST", body: JSON.stringify({ email, password }) });
-      if (!["admin", "editor", "support"].includes(data.user.role)) {
+      if (!data?.user || !["admin", "editor", "support"].includes(data.user.role)) {
         setError("This account cannot open administration.");
         return;
       }
