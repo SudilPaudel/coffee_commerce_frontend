@@ -85,22 +85,44 @@ export function Header() {
     return () => clearTimeout(handle);
   }, [q]);
 
+  function closeAll() {
+    setMenu("");
+    setOpen(false);
+    setSearch(false);
+  }
+
+  function toggleMobileMenu() {
+    setSearch(false);
+    if (open || menu) {
+      setOpen(false);
+      setMenu("");
+    } else {
+      setOpen(true);
+    }
+  }
+
+  function toggleMenu(name) {
+    setSearch(false);
+    setOpen(false);
+    setMenu((v) => (v === name ? "" : name));
+  }
+
   return (
     <div className={`site-chrome ${overlay ? "on-home" : ""}`}>
       <div className="announce">{announcement}</div>
       <header className={`header ${overlay ? "header-overlay" : ""} ${scrolled || search || menu || open ? "is-solid" : ""}`}>
         <div className="nav">
-          <button className="icon-btn menu-btn" onClick={() => setOpen((v) => !v)} aria-label="Open menu">
+          <button className="icon-btn menu-btn" onClick={toggleMobileMenu} aria-label={open || menu ? "Close menu" : "Open menu"} aria-expanded={open || Boolean(menu)}>
             <span />
             <span />
           </button>
           <Logo />
           <nav className={`nav-links ${open ? "open" : ""}`}>
-            <button className="nav-link" onClick={() => setMenu((v) => (v === "shop" ? "" : "shop"))} aria-expanded={menu === "shop"}>Shop</button>
-            <button className="nav-link" onClick={() => setMenu((v) => (v === "featured" ? "" : "featured"))} aria-expanded={menu === "featured"}>New & Featured</button>
-            <button className="nav-link" onClick={() => setMenu((v) => (v === "learn" ? "" : "learn"))} aria-expanded={menu === "learn"}>Learn</button>
-            <Link className={pathname.startsWith("/support") ? "active" : ""} href="/support">Support</Link>
-            <Link className={pathname === "/my-products" ? "active" : ""} href="/my-products">My Products</Link>
+            <button className="nav-link" onClick={() => toggleMenu("shop")} aria-expanded={menu === "shop"}>Shop</button>
+            <button className="nav-link" onClick={() => toggleMenu("featured")} aria-expanded={menu === "featured"}>New & Featured</button>
+            <button className="nav-link" onClick={() => toggleMenu("learn")} aria-expanded={menu === "learn"}>Learn</button>
+            <Link className={pathname.startsWith("/support") ? "active" : ""} href="/support" onClick={closeAll}>Support</Link>
+            <Link className={pathname === "/my-products" ? "active" : ""} href="/my-products" onClick={closeAll}>My Products</Link>
           </nav>
           <div className="nav-actions">
             <button className="icon-ghost" onClick={() => setSearch((v) => !v)} aria-label="Search">
@@ -119,12 +141,12 @@ export function Header() {
           <div className="mega">
             <div className="mega-inner">
               {categories.map((category) => (
-                <Link key={category.slug} href={`/shop/${category.slug}`} onClick={() => setMenu("")}>
+                <Link key={category.slug} href={`/shop/${category.slug}`} onClick={closeAll}>
                   <img src={category.image} alt="" />
                   <span>{category.name}</span>
                 </Link>
               ))}
-              <Link href="/shop" onClick={() => setMenu("")}>
+              <Link href="/shop" onClick={closeAll}>
                 <span>Shop all</span>
               </Link>
             </div>
@@ -145,7 +167,7 @@ export function Header() {
                   ["/product/linea-touch", "/images/machine-cafe.jpg", "Linea Touch, guided then manual"],
                   ["/shop/ovens", "/images/pizza.jpg", "The countertop oven range"],
                 ].map(([href, image, label]) => (
-                  <Link className="feature-card" key={label} href={href} onClick={() => setMenu("")}>
+                  <Link className="feature-card" key={label} href={href} onClick={closeAll}>
                     <img src={image} alt="" />
                     <span>{label}</span>
                   </Link>
@@ -167,7 +189,7 @@ export function Header() {
                   ["/shop/ovens", "Smart Oven"],
                   ["/product/linea-touch", "Linea Touch"],
                 ].map(([href, label]) => (
-                  <Link key={label} href={href} onClick={() => setMenu("")}>{label}</Link>
+                  <Link key={label} href={href} onClick={closeAll}>{label}</Link>
                 ))}
               </div>
             </div>
@@ -177,15 +199,15 @@ export function Header() {
           <div className="mega learn-panel">
             <p>Discover tutorials to make the most of your Naulomatic appliance.</p>
             <div className="learn-grid">
-              <Link className="learn-card" href="/journal" onClick={() => setMenu("")}>
+              <Link className="learn-card" href="/journal" onClick={closeAll}>
                 <img src="/images/breakfast.jpg" alt="" />
                 <span>All Inspiration</span>
               </Link>
-              <Link className="learn-card" href="/my-products" onClick={() => setMenu("")}>
+              <Link className="learn-card" href="/my-products" onClick={closeAll}>
                 <img src="/images/latte.jpg" alt="" />
                 <span>Tutorials</span>
               </Link>
-              <Link className="learn-card" href="/recipes" onClick={() => setMenu("")}>
+              <Link className="learn-card" href="/recipes" onClick={closeAll}>
                 <img src="/images/salad.jpg" alt="" />
                 <span>Recipes</span>
               </Link>
