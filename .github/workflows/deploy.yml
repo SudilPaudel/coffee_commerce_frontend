@@ -1,0 +1,61 @@
+name: Deploy Frontend to Namecheap
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Next.js app
+        env:
+          BACKEND_URL: ${{ secrets.BACKEND_URL || 'https://api.naulomatic.com' }}
+          NEXT_PUBLIC_BACKEND_URL: ${{ secrets.NEXT_PUBLIC_BACKEND_URL || 'https://api.naulomatic.com' }}
+        run: npm run build
+
+      - name: Archive build output
+        run: tar -czf next-build.tar.gz .next
+
+      - name: Upload & deploy to Namecheap
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          port: ${{ secrets.SSH_PORT }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          passphrase: ${{ secrets.SSH_PASSPHRASE }}
+          source: "next-build.tar.gz"
+          target: "/home/omposypr/coffee_commerce_frontend"
+
+      - name: Extract and restart app
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          port: ${{ secrets.SSH_PORT }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          passphrase: ${{ secrets.SSH_PASSPHRASE }}
+          script: |
+            cd ~/coffee_commerce_frontend
+            git pull origin main
+            rm -rf .next
+            tar -xzf next-build.tar.gz
+            rm next-build.tar.gz
+            mkdir -p tmp
+            touch tmp/restart.txt
