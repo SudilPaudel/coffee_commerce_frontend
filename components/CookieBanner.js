@@ -8,11 +8,11 @@ export function CookieBanner() {
   const [settings, setSettings] = useState(false);
 
   useEffect(() => {
-    setVisible(!localStorage.getItem("solenne_cookies"));
+    setVisible(!localStorage.getItem("naulomatic_cookies"));
   }, []);
 
   function choose(value) {
-    localStorage.setItem("solenne_cookies", value);
+    localStorage.setItem("naulomatic_cookies", value);
     setVisible(false);
   }
 

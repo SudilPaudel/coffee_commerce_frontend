@@ -23,7 +23,7 @@ export function Footer() {
     <footer className="footer">
       <div className="footer-grid">
         <div>
-          <h3 className="serif">Solenne</h3>
+          <img className="footer-logo" src="/brand/naulomatic-logo-white.png" alt="Naulomatic" />
           <p>Considered appliances for Australian kitchens. Coffee, ovens and the tools that keep a morning precise.</p>
           <form onSubmit={subscribe} className="form" style={{ marginTop: 16 }}>
             <label htmlFor="news">Be first to hear about new finishes</label>
@@ -54,16 +54,16 @@ export function Footer() {
           <Link href="/register-product">Register a product</Link>
         </div>
         <div>
-          <h3>Solenne</h3>
+          <h3>Naulomatic</h3>
           <Link href="/pages/about">About</Link>
           <Link href="/pages/stores">Where to find us</Link>
           <Link href="/journal">Journal</Link>
           <Link href="/recipes">Recipes</Link>
-          <Link href="/account">My Solenne</Link>
+          <Link href="/account">My Naulomatic</Link>
           <Link href="/pages/privacy">Privacy</Link>
           <Link href="/pages/terms">Terms</Link>
           <Link href="/pages/cookies">Cookies</Link>
-          <p>© 2026 Solenne. All rights reserved.</p>
+          <p>© 2026 Naulomatic. All rights reserved.</p>
         </div>
       </div>
     </footer>

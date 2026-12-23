@@ -1,6 +1,6 @@
 # coffee_commerce_frontend
 
-Next.js storefront for Solenne coffee commerce.
+Next.js storefront for Naulomatic coffee commerce.
 
 ## Local setup
 

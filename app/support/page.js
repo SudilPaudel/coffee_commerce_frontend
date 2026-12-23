@@ -53,7 +53,7 @@ export default function SupportPage() {
             Search for your product by category
           </button>
           <p>
-            Support notes on this site help you set up, clean and look after Solenne machines. Use of these pages is subject to our{" "}
+            Support notes on this site help you set up, clean and look after Naulomatic machines. Use of these pages is subject to our{" "}
             <Link href="/pages/terms">Terms</Link> and <Link href="/pages/privacy">Privacy</Link> notice.
           </p>
         </div>
@@ -72,7 +72,7 @@ export default function SupportPage() {
                   <img src={product.images?.[0] || "/images/machine-cafe.jpg"} alt="" />
                   <span>
                     <strong>{product.name}</strong>
-                    <small>{product.sku} · {product.category?.name || "Solenne"}</small>
+                    <small>{product.sku} · {product.category?.name || "Naulomatic"}</small>
                   </span>
                 </Link>
               ))}
@@ -127,10 +127,10 @@ export default function SupportPage() {
             <strong>Message the care team</strong>
             <span>Send a note about a product, order or account. We reply within one business day.</span>
           </Link>
-          <a className="support-help-card" href="mailto:care@solenne.com.au">
+          <a className="support-help-card" href="mailto:care@naulomatic.com.au">
             <SupportIcon name="mail" />
             <strong>Email the care team</strong>
-            <span>Write to care@solenne.com.au. Care is available Monday to Friday, 8:30am to 5:00pm AEST.</span>
+            <span>Write to care@naulomatic.com.au. Care is available Monday to Friday, 8:30am to 5:00pm AEST.</span>
           </a>
           <Link className="support-help-card" href="/support/case">
             <SupportIcon name="case" />

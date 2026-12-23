@@ -153,7 +153,7 @@ export default function HomePage() {
 
         <section className="section split">
           <div>
-            <div className="eyebrow">My Solenne</div>
+            <div className="eyebrow">My Naulomatic</div>
             <h2>An account for orders, care and registration</h2>
             <p className="lede">Keep delivery details, follow an order, save machines you love and register a serial number for warranty support.</p>
             <Link className="btn primary" href="/account/register">Create an account</Link>

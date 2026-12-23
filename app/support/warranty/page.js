@@ -31,7 +31,7 @@ export default function SupportWarrantyPage() {
       setError("Enter a serial number of at least 4 characters, or an order number and email.");
       return;
     }
-    setResult(`Serial ${serial.trim().toUpperCase()} can be matched to a registered machine. Solenne machines include a two year warranty from the purchase date. Keep proof of purchase with the serial number.`);
+    setResult(`Serial ${serial.trim().toUpperCase()} can be matched to a registered machine. Naulomatic machines include a two year warranty from the purchase date. Keep proof of purchase with the serial number.`);
   }
 
   return (

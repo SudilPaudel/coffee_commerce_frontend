@@ -94,7 +94,7 @@ export default function MyProductsPage() {
             </div>
           )}
         </div>
-        <img src="/images/hub/cat-espresso.jpg" alt="A Solenne machine ready for setup" />
+        <img src="/images/hub/cat-espresso.jpg" alt="A Naulomatic machine ready for setup" />
       </section>
 
       <section className="owner-search">

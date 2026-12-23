@@ -31,7 +31,7 @@ function OrdersAdmin() {
   }, [user, status]);
 
   async function exportCsv() {
-    const token = localStorage.getItem("solenne_token");
+    const token = localStorage.getItem("naulomatic_token");
     const res = await fetch("/api/admin/orders/export", { headers: { Authorization: `Bearer ${token}` } });
     const blob = await res.blob();
     const url = URL.createObjectURL(blob);

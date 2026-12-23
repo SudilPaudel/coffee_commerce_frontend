@@ -2,7 +2,7 @@ import "./globals.css";
 import { Providers } from "../components/Providers";
 
 export const metadata = {
-  title: "Solenne | Considered coffee and kitchen appliances",
+  title: "Naulomatic | Considered coffee and kitchen appliances",
   description: "Premium coffee machines, kitchen appliances and freshly roasted coffee for Australian homes.",
 };
 

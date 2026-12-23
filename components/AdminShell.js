@@ -79,7 +79,7 @@ export function AdminShell({ children }) {
   return (
     <div className="admin">
       <aside className="admin-side">
-        <p className="serif" style={{ letterSpacing: "0.12em" }}>SOLENNE</p>
+        <img className="admin-logo" src="/brand/naulomatic-logo-white.png" alt="Naulomatic" />
         <p className="muted">{user.name} · {user.role}</p>
         {links.map(([href, label]) => (
           <Link key={href} href={href} style={{ background: pathname === href ? "rgba(255,255,255,0.1)" : "transparent" }}>{label}</Link>

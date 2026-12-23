@@ -68,12 +68,14 @@ h1, h2, h3, .serif { font-family: "Fraunces", Georgia, serif; font-weight: 520; 
 .logo {
   display: flex;
   align-items: center;
-  font-family: "Outfit", "Segoe UI", sans-serif;
-  font-size: 26px;
-  font-weight: 700;
-  letter-spacing: -0.045em;
   justify-self: start;
 }
+.logo img { height: 26px; width: auto; }
+.logo .logo-white { display: none; }
+.site-chrome.on-home .header-overlay:not(.is-solid) .logo .logo-color { display: none; }
+.site-chrome.on-home .header-overlay:not(.is-solid) .logo .logo-white { display: block; }
+.footer-logo { height: 30px; width: auto; margin-bottom: 14px; }
+.admin-logo { height: 18px; width: auto; margin: 4px 0 14px; }
 .logo-mark {
   width: 28px;
   height: 28px;

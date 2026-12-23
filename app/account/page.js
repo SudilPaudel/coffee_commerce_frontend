@@ -57,7 +57,7 @@ export default function AccountPage() {
 
   return (
     <main className="wrap section">
-      <div className="eyebrow">My Solenne</div>
+      <div className="eyebrow">My Naulomatic</div>
       <h1>Hello, {user.name}</h1>
       <button className="btn" onClick={() => { logout(); router.push("/"); }}>Sign out</button>
       {["admin", "editor", "support"].includes(user.role) && <p><Link href="/admin">Open administration</Link></p>}

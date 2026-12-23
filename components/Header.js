@@ -9,8 +9,9 @@ import { useStore } from "./Providers";
 
 export function Logo() {
   return (
-    <Link href="/" className="logo" aria-label="Solenne home">
-      SOLENNE
+    <Link href="/" className="logo" aria-label="Naulomatic home">
+      <img className="logo-color" src="/brand/naulomatic-logo.png" alt="Naulomatic" width="959" height="144" />
+      <img className="logo-white" src="/brand/naulomatic-logo-white.png" alt="" aria-hidden="true" width="959" height="144" />
     </Link>
   );
 }
@@ -134,7 +135,7 @@ export function Header() {
             <div className="feature-layout">
               <div className="feature-grid">
                 {[
-                  ["/shop/coffee", "/images/beans2.jpg", "25% off fresh beans with SOLENNE10"],
+                  ["/shop/coffee", "/images/beans2.jpg", "25% off fresh beans with NAULO10"],
                   ["/journal/choosing-a-finish", "/images/breakfast.jpg", "A slower way to host breakfast"],
                   ["/product/atelier-dual", "/images/hero-espresso.jpg", "The Atelier Dual Boiler"],
                   ["/product/cold-fountain", "/images/juice.jpg", "Cold Fountain, pressed slowly"],
@@ -174,7 +175,7 @@ export function Header() {
         )}
         {menu === "learn" && (
           <div className="mega learn-panel">
-            <p>Discover tutorials to make the most of your Solenne appliance.</p>
+            <p>Discover tutorials to make the most of your Naulomatic appliance.</p>
             <div className="learn-grid">
               <Link className="learn-card" href="/journal" onClick={() => setMenu("")}>
                 <img src="/images/breakfast.jpg" alt="" />
